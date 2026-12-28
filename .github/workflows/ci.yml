@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            python-version: "3.8"
+          - os: windows-latest
+            python-version: "3.9"
+          - os: windows-latest
+            python-version: "3.10"
+          - os: windows-latest
+            python-version: "3.11"
+          - os: windows-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.13"
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile check
+        run: python -m py_compile IncidentTriageAI.py test_incident_triage_ai.py
+
+      - name: Verify CLI help
+        run: python IncidentTriageAI.py --help
+
+      - name: Verify offline dry-run on synthetic ticket
+        run: python IncidentTriageAI.py --input sample_ticket.txt --out-dir ci_dry_out --dry-run
+
+      - name: Verify offline dry-run on Project 2 CSV
+        run: python IncidentTriageAI.py --input sample_health_failures.csv --ticket-id CHG-4021 --out-dir ci_dry_out --dry-run
+
+      - name: Run offline mock-LLM unit tests
+        run: python -m unittest -v test_incident_triage_ai.py

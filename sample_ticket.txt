@@ -1,0 +1,18 @@
+﻿Ticket: INC-88412
+Reported by: Alex Taylor <alex.taylor@example.com>
+Client IP: 203.0.113.42
+Environment: UK Production Portal (post-release CHG-4021)
+
+Hi Support,
+Since the 12:30 UTC release, users cannot load their invoice dashboard and payments are timing out.
+Our integration logs captured this failed call:
+
+POST https://api.example.com/api/v1/invoices/export
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aGV0aWMifQ.FakeSignatureValue123456
+X-Api-Key: demo_fake_key_998877665544332211
+
+Stack trace excerpt from web node:
+System.Data.SqlClient.SqlException (0x80131904): Execution Timeout Expired.
+Connection: Server=sql-prod-01.example.local;Database=BillingDB;User Id=svc_billing;Password=FakePass!2026;
+Correlation-ID: 7b4e1190-9c12-4d8a-a101-88c31209fe12
+HTTP 500 returned to client after 30012ms.

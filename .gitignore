@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Local secrets, real tickets & generated triage outputs
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.txt
+*.log
+*.csv
+!sample_*.csv
+triage_out/
+*_redacted.txt
+*_triage.json
+*_rca.md
+
+*.pyproj
+*.sln
+*.slnx
